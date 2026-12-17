@@ -74,10 +74,10 @@
 
     /* 針對較矮筆電螢幕的一頁式緊湊微調 */
     @media (max-height: 760px) {
-      .hero-compact { padding: 0.9rem 1.25rem !important; }
-      .module-compact { padding: 0.95rem !important; }
-      .stats-compact { padding: 0.85rem 1.25rem !important; }
-      .dash-gap { gap: 0.75rem !important; }
+      .hero-compact { padding: 0.85rem 1.2rem !important; }
+      .module-compact { padding: 0.9rem !important; }
+      .stats-compact { padding: 0.8rem 1.2rem !important; }
+      .dash-gap { gap: 0.7rem !important; }
     }
   </style>
 </head>
@@ -141,9 +141,14 @@
         <div class="hero-top-bar"></div>
         <div class="hero-compact px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 text-xs font-bold border border-purple-100 mb-2">
-              ✨ 台灣國中英語會考專用
-            </span>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 text-xs font-bold border border-purple-100">
+                ✨ 台灣國中英語會考專用
+              </span>
+              <span id="quest-10q" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">⬜ 刷 10 題</span>
+              <span id="quest-5v" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">⬜ 熟記 5 單字</span>
+              <span id="quest-1r" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">⬜ 完賽 1 閱測</span>
+            </div>
             <h1 class="font-black text-slate-800 leading-tight" style="font-size: clamp(1.35rem, 2.3vw, 1.85rem);">
               嗨！今天也一起輕鬆拿 A++ 吧 💪
             </h1>
@@ -182,7 +187,7 @@
           <div>
             <div class="w-10 h-10 rounded-2xl bg-white/90 flex items-center justify-center text-xl shadow-sm mb-2.5">⚡</div>
             <h2 class="font-extrabold text-purple-950 text-base">文法快問快答</h2>
-            <p class="text-xs text-purple-900/70 mt-1 leading-snug">涵蓋完成式、被動、關代、使役等必考單元，附解題關鍵字解析。</p>
+            <p class="text-xs text-purple-900/70 mt-1 leading-snug">20 題會考必考文法，涵蓋完成式、被動、關代、假設與易混淆詞。</p>
           </div>
           <div class="flex items-center justify-between mt-3 pt-2 border-t border-purple-200/50 text-xs font-bold text-purple-800">
             <span>Grammar Arena</span><span>開始特訓 →</span>
@@ -193,7 +198,7 @@
           <div>
             <div class="w-10 h-10 rounded-2xl bg-white/90 flex items-center justify-center text-xl shadow-sm mb-2.5">📖</div>
             <h2 class="font-extrabold text-amber-950 text-base">會考閱測實戰</h2>
-            <p class="text-xs text-amber-900/70 mt-1 leading-snug">海報與短文實戰演練，內建「三色螢光筆畫線」與計時器。</p>
+            <p class="text-xs text-amber-900/70 mt-1 leading-snug">3 篇海報、環保與圖表判讀短文，內建三色螢光筆與計時器。</p>
           </div>
           <div class="flex items-center justify-between mt-3 pt-2 border-t border-amber-200/50 text-xs font-bold text-amber-800">
             <span>Reading Lab</span><span>開始特訓 →</span>
@@ -204,7 +209,7 @@
           <div>
             <div class="w-10 h-10 rounded-2xl bg-white/90 flex items-center justify-center text-xl shadow-sm mb-2.5">🩹</div>
             <h2 class="font-extrabold text-rose-950 text-base">我的錯題急救包</h2>
-            <p class="text-xs text-rose-900/70 mt-1 leading-snug">自動收集答錯題目與詳細解析，一鍵重新挑戰，徹底消滅弱點！</p>
+            <p class="text-xs text-rose-900/70 mt-1 leading-snug">自動收集錯題與解析，支援「錯題重練測驗」逐題消滅弱點！</p>
           </div>
           <div class="flex items-center justify-between mt-3 pt-2 border-t border-rose-200/50 text-xs font-bold text-rose-800">
             <span id="card-mistake-sub">0 題待複習</span><span>前往救援 →</span>
@@ -214,9 +219,14 @@
 
       <!-- 下方答對率與熟練度分析 -->
       <div class="macaron-card stats-compact rounded-3xl px-5 py-3.5">
-        <div class="flex items-center justify-between mb-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <h3 class="font-extrabold text-slate-800 text-sm flex items-center gap-1.5">📊 各模組答對率與熟練度分析</h3>
-          <button onclick="resetAllProgress()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-500 transition">重置紀錄</button>
+          <div class="flex items-center gap-3">
+            <button onclick="copyReport()" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200/70 transition">
+              📋 複製成績回報
+            </button>
+            <button onclick="resetAllProgress()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-500 transition">重置紀錄</button>
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="bg-slate-50/80 rounded-2xl p-3 border border-slate-100">
@@ -332,17 +342,19 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <button onclick="loadReading(0)" id="rbtn-0" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white">第一篇：社團海報</button>
           <button onclick="loadReading(1)" id="rbtn-1" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200">第二篇：環保短文</button>
+          <button onclick="loadReading(2)" id="rbtn-2" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200">第三篇：圖表判讀</button>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-bold text-slate-600 bg-white px-3 py-1.5 rounded-xl border border-slate-200">⏱️ <span id="read-timer">00:00</span></span>
-          <div class="flex items-center gap-1 bg-white px-2 py-1 rounded-xl border border-slate-200">
-            <span class="text-[11px] font-bold text-slate-400 mr-1">畫線：</span>
+          <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-slate-200">
+            <span class="text-[11px] font-bold text-slate-400">畫線：</span>
             <button onclick="applyHighlight('hl-yellow')" class="w-5 h-5 rounded-full bg-yellow-200 border border-yellow-400 hover:scale-110 transition" title="黃色螢光筆"></button>
             <button onclick="applyHighlight('hl-pink')" class="w-5 h-5 rounded-full bg-pink-200 border border-pink-400 hover:scale-110 transition" title="粉色螢光筆"></button>
             <button onclick="applyHighlight('hl-green')" class="w-5 h-5 rounded-full bg-green-200 border border-green-400 hover:scale-110 transition" title="綠色螢光筆"></button>
+            <button onclick="clearHighlights()" class="text-[11px] font-bold text-slate-500 hover:text-rose-500 ml-1">清除</button>
           </div>
         </div>
       </div>
@@ -350,6 +362,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
         <div class="macaron-card rounded-3xl p-5 sm:p-6">
           <h3 id="read-title" class="font-black text-lg text-amber-900 mb-3"></h3>
+          <div id="read-chart" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/70"></div>
           <div id="read-passage" class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-3 select-text"></div>
           <div id="read-zh-box" class="hidden mt-4 pt-4 border-t border-slate-200 text-xs sm:text-sm text-slate-600 bg-amber-50/50 p-3 rounded-2xl"></div>
         </div>
@@ -368,10 +381,18 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="font-black text-xl text-rose-900">🩹 我的錯題急救包</h2>
-          <p class="text-xs text-slate-500">系統會自動記錄答錯的文法與閱讀題，學會後點「我已學會」即可移出！</p>
+          <p class="text-xs text-slate-500">可逐題看解析或進入「錯題重練測驗」，重練答對會自動移出錯題本！</p>
         </div>
-        <button onclick="switchTab('home')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">← 回首頁</button>
+        <div class="flex items-center gap-2">
+          <button id="btn-drill-mistakes" onclick="startMistakeDrill()" class="px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition">🎯 錯題重練測驗</button>
+          <button onclick="switchTab('home')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">← 回首頁</button>
+        </div>
       </div>
+
+      <!-- 錯題重練測驗區 -->
+      <div id="mistake-drill-box" class="hidden macaron-card rounded-3xl p-6 border-2 border-rose-200"></div>
+
+      <!-- 錯題清單 -->
       <div id="mistakes-list" class="flex flex-col gap-3"></div>
     </section>
 
@@ -426,7 +447,15 @@
       { id: "g9", cat: "連接詞", q: "___ he was tired, he still finished his homework.", opts: ["Because", "Although", "So", "If"], ans: 1, key: "前後語氣轉折", exp: "前半句「累」、後半句「仍完成作業」，語氣相反，故用 Although（雖然）。" },
       { id: "g10", cat: "感官與使役動詞", q: "I saw a cute dog ___ across the street.", opts: ["to run", "running", "runs", "ran"], ans: 1, key: "saw (感官動詞)", exp: "感官動詞 see 後接受詞時，動詞用原形或現在分詞（V-ing），表示「看到正在跑」選 running。" },
       { id: "g11", cat: "被動語態", q: "This bridge ___ in 1998.", opts: ["built", "was built", "is built", "has built"], ans: 1, key: "in 1998 (過去時間)", exp: "橋是「被建造」，且時間為 1998 年過去式，因此選 was built。" },
-      { id: "g12", cat: "比較級與最高級", q: "English is ___ easier to learn than I thought.", opts: ["very", "much", "more", "so"], ans: 1, key: "easier (比較級)", exp: "修飾形容詞比較級 (easier) 要用 much / a lot / even，不可用 very。" }
+      { id: "g12", cat: "比較級與最高級", q: "English is ___ easier to learn than I thought.", opts: ["very", "much", "more", "so"], ans: 1, key: "easier (比較級)", exp: "修飾形容詞比較級 (easier) 要用 much / a lot / even，不可用 very。" },
+      { id: "g13", cat: "假設與祈使", q: "___ careful when you cross the busy street.", opts: ["Be", "Are", "Being", "To be"], ans: 0, key: "祈使句開頭", exp: "叮嚀對方「要小心」，祈使句開頭需用原形動詞 Be。" },
+      { id: "g14", cat: "關係代名詞", q: "The book ___ I bought yesterday is very interesting.", opts: ["who", "whom", "which", "where"], ans: 2, key: "先行詞 The book (事物)", exp: "先行詞為事物 (The book)，關係代名詞可用 which 或 that，故選 which。" },
+      { id: "g15", cat: "易混淆詞", q: "Please ___ your hands before dinner.", opts: ["raise", "rise", "arose", "rising"], ans: 0, key: "your hands (受詞)", exp: "raise 是及物動詞，後面需要接受詞（如 raise one's hand 舉手）；rise 為不及物動詞（如太陽升起）。" },
+      { id: "g16", cat: "時態與完成式", q: "They ___ dinner when the phone rang.", opts: ["eat", "ate", "were eating", "have eaten"], ans: 2, key: "when the phone rang", exp: "過去某時間點正在進行的動作（電話響時正在吃晚餐），用過去進行式 were eating。" },
+      { id: "g17", cat: "連接詞", q: "Hurry up, ___ you will miss the train.", opts: ["and", "or", "but", "so"], ans: 1, key: "Hurry up, ___ you will...", exp: "「祈使句 + or + 句子」表示「快一點，否則／不然你會趕不上火車」。" },
+      { id: "g18", cat: "疑問詞與附加問句", q: "Let's go to the night market tonight, ___?", opts: ["will we", "shall we", "do we", "don't we"], ans: 1, key: "Let's 開頭", exp: "以 Let's 開頭的建議句，附加問句固定用 shall we?" },
+      { id: "g19", cat: "易混淆詞", q: "The sun ___ in the east every morning.", opts: ["raises", "rises", "rose", "is raising"], ans: 1, key: "in the east + every morning", exp: "自然真理與每日習慣用現在簡單式；太陽升起是不及物動詞，主詞為單數用 rises。" },
+      { id: "g20", cat: "被動語態", q: "A lot of trees ___ in this park last year.", opts: ["planted", "were planted", "are planted", "have planted"], ans: 1, key: "last year + trees 被種植", exp: "樹木是「被種植」，時間在 last year（去年），故用過去式被動 were planted。" }
     ];
 
     const READING_DATA = [
@@ -455,20 +484,53 @@
           { id: "r2q1", q: "1. Why does the writer suggest bringing a reusable cup?", opts: ["To look cool", "To save sea animals and money", "To drink more water", "To help shops sell more"], ans: 1, clueIdx: 1 },
           { id: "r2q2", q: "2. How much discount do many shops in Taiwan give?", opts: ["NT$5", "NT$10", "NT$15", "NT$20"], ans: 0, clueIdx: 1 }
         ]
+      },
+      {
+        title: "Class 9B Study & Screen Time Survey",
+        chartHtml: `
+          <div class="text-xs font-extrabold text-amber-900 mb-2">📊 九年級B班平日晚間活動時間分配（共 30 人）</div>
+          <div class="space-y-2 text-xs font-bold text-slate-700">
+            <div>
+              <div class="flex justify-between mb-0.5"><span>複習功課 / 讀書 (Study)</span><span>50% (15人)</span></div>
+              <div class="h-2.5 bg-white rounded-full overflow-hidden"><div class="h-full bg-emerald-400" style="width:50%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-0.5"><span>滑手機 / 看短影音 (Short Videos)</span><span>30% (9人)</span></div>
+              <div class="h-2.5 bg-white rounded-full overflow-hidden"><div class="h-full bg-rose-400" style="width:30%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-0.5"><span>運動 / 彈琴 / 散步 (Exercise & Hobbies)</span><span>20% (6人)</span></div>
+              <div class="h-2.5 bg-white rounded-full overflow-hidden"><div class="h-full bg-purple-400" style="width:20%"></div></div>
+            </div>
+          </div>
+        `,
+        paragraphs: [
+          "Last week, Mr. Chen surveyed all 30 students in Class 9B about how they spend their weekday evenings after dinner.",
+          "Half of the class spends most of their time studying and reviewing notes for the upcoming exams. Thirty percent spend most of their evening watching short videos on their phones, while twenty percent do exercise or practice hobbies.",
+          "Mr. Chen advises students who watch videos for too long to set a 30-minute timer so they can sleep earlier and stay focused in class."
+        ],
+        zh: "上週陳老師針對九年級 B 班全班 30 位學生進行調查，了解他們平日晚餐後的時間分配。全班有一半的時間花在讀書與複習筆記準備即將到來的考試；30% 的人花大部分晚上滑手機看短影音；20% 的人則運動或培養興趣。陳老師建議看影片太久的同學設定 30 分鐘計時器，這樣才能早點睡覺、上課保持專注。",
+        questions: [
+          { id: "r3q1", q: "1. How many students in Class 9B spend most of their evening watching short videos?", opts: ["6 students", "9 students", "15 students", "30 students"], ans: 1, clueIdx: 1 },
+          { id: "r3q2", q: "2. What does Mr. Chen suggest to students watching videos too long?", opts: ["Stop using phones forever", "Set a 30-minute timer", "Study all night", "Change to another class"], ans: 1, clueIdx: 2 }
+        ]
       }
     ];
 
     // ====== 狀態管理 (localStorage) ======
     const DEFAULT_STATE = {
-      coins: 0, combo: 0, todayCount: 0, soundOn: true,
+      coins: 0, combo: 0, todayCount: 0, readingDoneCount: 0, soundOn: true,
       masteredVocab: [],
       stats: { vocabOk: 0, vocabAll: 0, grammarOk: 0, grammarAll: 0, readOk: 0, readAll: 0 },
       mistakes: []
     };
-    let state = JSON.parse(localStorage.getItem('cap_macaron_state') || 'null') || DEFAULT_STATE;
+    let state = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(localStorage.getItem('cap_macaron_state') || '{}'));
+    state.stats = Object.assign({}, DEFAULT_STATE.stats, state.stats || {});
+    if (!Array.isArray(state.masteredVocab)) state.masteredVocab = [];
+    if (!Array.isArray(state.mistakes)) state.mistakes = [];
+
     function saveState() { localStorage.setItem('cap_macaron_state', JSON.stringify(state)); updateHeader(); }
 
-    // 音效 (Web Audio API)
     function playBeep(isOk) {
       if (!state.soundOn) return;
       try {
@@ -510,9 +572,9 @@
     });
 
     function getRank(coins) {
-      if (coins >= 200) return '會考 A++ 大神';
-      if (coins >= 100) return '英語特訓達人';
-      if (coins >= 40) return '進步小火箭';
+      if (coins >= 250) return '會考 A++ 大神';
+      if (coins >= 120) return '英語特訓達人';
+      if (coins >= 50) return '進步小火箭';
       return '英文小萌新';
     }
 
@@ -530,7 +592,19 @@
       document.getElementById('today-bar').style.width = pct + '%';
       document.getElementById('today-text').textContent = state.todayCount + ' / 10 題';
 
-      // 答對率
+      // 每日小任務狀態
+      const q10 = document.getElementById('quest-10q');
+      const q5v = document.getElementById('quest-5v');
+      const q1r = document.getElementById('quest-1r');
+      q10.className = state.todayCount >= 10 ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800' : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500';
+      q10.textContent = (state.todayCount >= 10 ? '✅' : '⬜') + ' 刷 10 題';
+
+      q5v.className = state.masteredVocab.length >= 5 ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800' : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500';
+      q5v.textContent = (state.masteredVocab.length >= 5 ? '✅' : '⬜') + ` 熟記 ${Math.min(5, state.masteredVocab.length)}/5 單字`;
+
+      q1r.className = state.readingDoneCount >= 1 ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800' : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500';
+      q1r.textContent = (state.readingDoneCount >= 1 ? '✅' : '⬜') + ' 完賽 1 閱測';
+
       const updateAcc = (id, ok, all) => {
         const p = all > 0 ? Math.round((ok / all) * 100) : 0;
         document.getElementById(`acc-${id}-pct`).textContent = p + '%';
@@ -563,6 +637,27 @@
       }
     }
 
+    function copyReport() {
+      const vPct = state.stats.vocabAll > 0 ? Math.round((state.stats.vocabOk / state.stats.vocabAll) * 100) : 0;
+      const gPct = state.stats.grammarAll > 0 ? Math.round((state.stats.grammarOk / state.stats.grammarAll) * 100) : 0;
+      const rPct = state.stats.readAll > 0 ? Math.round((state.stats.readOk / state.stats.readAll) * 100) : 0;
+      const text = [
+        `🍬 會考英語馬卡龍特訓營 — 學習進度回報`,
+        `• 目前稱號：${getRank(state.coins)}（🪙 ${state.coins} 幣）`,
+        `• 今日練習：${state.todayCount} 題｜已熟記單字：${state.masteredVocab.length}/${VOCAB_DATA.length}`,
+        `• 單字聽力/拼字：${vPct}%（${state.stats.vocabOk}/${state.stats.vocabAll}）`,
+        `• 文法快問快答：${gPct}%（${state.stats.grammarOk}/${state.stats.grammarAll}）`,
+        `• 會考閱測實戰：${rPct}%（${state.stats.readOk}/${state.stats.readAll}）`,
+        `• 待複習錯題：${state.mistakes.length} 題`
+      ].join('\n');
+
+      navigator.clipboard?.writeText(text).then(() => {
+        alert('已複製今日學習成績回報！可以直接貼到 LINE 或群組囉～');
+      }).catch(() => {
+        prompt('請複製以下成績回報內容：', text);
+      });
+    }
+
     function resetAllProgress() {
       if (!confirm('確定要清空所有學習紀錄與錯題本嗎？')) return;
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -570,13 +665,11 @@
       renderMistakes();
     }
 
-    // 每日一句
     const todayPhrase = DAILY_PHRASES[new Date().getDate() % DAILY_PHRASES.length];
     document.getElementById('daily-en').textContent = todayPhrase.en;
     document.getElementById('daily-zh').textContent = todayPhrase.zh;
     function speakDaily() { speakText(todayPhrase.en, 0.95); }
 
-    // 切換頁面
     function switchTab(tab) {
       ['home', 'vocab', 'grammar', 'reading', 'mistakes'].forEach(t => {
         const el = document.getElementById('view-' + t);
@@ -587,7 +680,10 @@
       if (tab === 'vocab') renderFlashcard();
       if (tab === 'grammar') initGrammar();
       if (tab === 'reading') loadReading(currentReadIdx);
-      if (tab === 'mistakes') renderMistakes();
+      if (tab === 'mistakes') {
+        document.getElementById('mistake-drill-box').classList.add('hidden');
+        renderMistakes();
+      }
     }
 
     // ====== 單字模組 ======
@@ -645,7 +741,7 @@
           <div class="text-2xl font-black text-slate-800 mb-1">${v.zh} <span class="text-sm text-slate-400">(${v.pos})</span></div>
           <button onclick="speakText('${v.word}', 0.85)" class="mb-4 px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold">🔊 偷聽發音</button>
           <div class="flex justify-center gap-2 max-w-sm mx-auto">
-            <input id="spell-input" type="text" placeholder="請輸入英文單字..." class="flex-1 px-4 py-2 rounded-2xl border-2 border-slate-200 focus:border-emerald-400 outline-none text-center font-bold" />
+            <input id="spell-input" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="請輸入英文單字..." class="flex-1 px-4 py-2 rounded-2xl border-2 border-slate-200 focus:border-emerald-400 outline-none text-center font-bold" />
             <button onclick="checkSpell('${v.word}')" class="px-5 py-2 rounded-2xl bg-emerald-500 text-white font-bold text-sm">送出</button>
           </div>
           <div id="vq-feedback" class="mt-4 text-sm font-bold"></div>
@@ -734,7 +830,7 @@
       const g = gList[gIdx];
       const ok = pick === g.ans;
       addScore(ok, 'grammar');
-      if (!ok) addMistake({ type: '文法', q: g.q, ansText: g.opts[g.ans], key: g.key, exp: g.exp });
+      if (!ok) addMistake({ type: '文法', q: g.q, opts: g.opts, ansIdx: g.ans, ansText: g.opts[g.ans], key: g.key, exp: g.exp });
       document.querySelectorAll('.g-opt').forEach((b, i) => {
         b.disabled = true;
         if (i === g.ans) b.className = 'g-opt text-left px-4 py-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 font-bold text-emerald-900 flex items-center gap-3';
@@ -757,13 +853,21 @@
     let readInterval = null;
     function loadReading(idx) {
       currentReadIdx = idx;
-      [0, 1].forEach(i => {
+      [0, 1, 2].forEach(i => {
         document.getElementById('rbtn-' + i).className = i === idx
           ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white'
           : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200';
       });
       const r = READING_DATA[idx];
       document.getElementById('read-title').textContent = r.title;
+      const chartEl = document.getElementById('read-chart');
+      if (r.chartHtml) {
+        chartEl.classList.remove('hidden');
+        chartEl.innerHTML = r.chartHtml;
+      } else {
+        chartEl.classList.add('hidden');
+        chartEl.innerHTML = '';
+      }
       document.getElementById('read-passage').innerHTML = r.paragraphs.map((p, i) => `<p id="rp-${i}">${p}</p>`).join('');
       document.getElementById('read-zh-box').classList.add('hidden');
       document.getElementById('read-zh-box').innerHTML = `<b>全文中文翻譯：</b><br>${r.zh}`;
@@ -806,6 +910,14 @@
       } catch(e) {}
     }
 
+    function clearHighlights() {
+      document.querySelectorAll('#read-passage mark').forEach(m => {
+        const parent = m.parentNode;
+        while (m.firstChild) parent.insertBefore(m.firstChild, m);
+        parent.removeChild(m);
+      });
+    }
+
     function submitReading() {
       clearInterval(readInterval);
       const r = READING_DATA[currentReadIdx];
@@ -817,19 +929,87 @@
         addScore(ok, 'read');
         if (ok) okCount++;
         else {
-          addMistake({ type: '閱測', q: q.q, ansText: q.opts[q.ans], key: r.title, exp: `請參考原文第 ${q.clueIdx + 1} 段內容線索。` });
+          addMistake({ type: '閱測', q: q.q, opts: q.opts, ansIdx: q.ans, ansText: q.opts[q.ans], key: r.title, exp: `請參考原文第 ${q.clueIdx + 1} 段內容線索。` });
           document.getElementById('rp-' + q.clueIdx)?.classList.add('clue-active');
         }
       });
+      state.readingDoneCount++;
+      state.coins += 15;
+      saveState();
       document.getElementById('read-zh-box').classList.remove('hidden');
       const res = document.getElementById('read-result');
       res.classList.remove('hidden');
       res.className = `text-center text-sm font-bold p-3 rounded-2xl ${okCount === r.questions.length ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
-      res.textContent = `作答完成！答對 ${okCount} / ${r.questions.length} 題（已顯示全文翻譯與線索高亮）`;
+      res.textContent = `作答完成！答對 ${okCount} / ${r.questions.length} 題（獲得 🪙 +15 幣，已顯示全文翻譯與線索高亮）`;
       document.getElementById('btn-submit-read').classList.add('hidden');
     }
 
-    // ====== 錯題急救包 ======
+    // ====== 錯題急救包與重練模式 ======
+    let drillQueue = [];
+    let drillIdx = 0;
+
+    function startMistakeDrill() {
+      const testable = state.mistakes.filter(m => Array.isArray(m.opts) && typeof m.ansIdx === 'number');
+      if (testable.length === 0) {
+        alert('目前沒有可進行選擇題重練的題目喔！');
+        return;
+      }
+      drillQueue = [...testable];
+      drillIdx = 0;
+      const box = document.getElementById('mistake-drill-box');
+      box.classList.remove('hidden');
+      renderDrillQuestion();
+    }
+
+    function renderDrillQuestion() {
+      const box = document.getElementById('mistake-drill-box');
+      if (drillIdx >= drillQueue.length) {
+        box.innerHTML = `
+          <div class="text-center py-4">
+            <div class="text-3xl mb-2">🌟</div>
+            <div class="text-lg font-black text-slate-800 mb-2">錯題重練一輪完成！</div>
+            <button onclick="document.getElementById('mistake-drill-box').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-bold">關閉重練區</button>
+          </div>
+        `;
+        renderMistakes();
+        return;
+      }
+      const item = drillQueue[drillIdx];
+      box.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">🎯 錯題重練 (${drillIdx + 1}/${drillQueue.length})</span>
+          <button onclick="document.getElementById('mistake-drill-box').classList.add('hidden')" class="text-xs font-bold text-slate-400 hover:text-slate-600">結束重練</button>
+        </div>
+        <div class="text-lg font-extrabold text-slate-800 mb-4">${item.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${item.opts.map((o, oi) => `
+            <button onclick="checkDrillAnswer(${oi})" class="text-left px-4 py-3 rounded-2xl bg-slate-50 hover:bg-rose-50 border border-slate-200 font-bold text-slate-700 text-sm transition">
+              ${['A','B','C','D'][oi]}. ${o}
+            </button>
+          `).join('')}
+        </div>
+        <div id="drill-fb" class="mt-3 text-xs sm:text-sm font-bold"></div>
+      `;
+    }
+
+    function checkDrillAnswer(pick) {
+      const item = drillQueue[drillIdx];
+      const fb = document.getElementById('drill-fb');
+      if (pick === item.ansIdx) {
+        state.mistakes = state.mistakes.filter(m => m.q !== item.q);
+        state.coins += 15;
+        state.combo++;
+        playBeep(true);
+        saveState();
+        fb.innerHTML = `<span class="text-emerald-600">🎉 重練答對！已幫你移出錯題本並獲得 🪙 +15 幣！</span> <button onclick="drillIdx++; renderDrillQuestion();" class="ml-2 underline text-indigo-600">下一題</button>`;
+      } else {
+        state.combo = 0;
+        playBeep(false);
+        saveState();
+        fb.innerHTML = `<span class="text-rose-500">❌ 再想一下！提示：${item.key}（${item.exp}）</span> <button onclick="drillIdx++; renderDrillQuestion();" class="ml-2 underline text-indigo-600">跳過下一題</button>`;
+      }
+    }
+
     function renderMistakes() {
       const list = document.getElementById('mistakes-list');
       if (state.mistakes.length === 0) {
